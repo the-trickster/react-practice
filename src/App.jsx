@@ -1,33 +1,50 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const ref = useRef(null);
+  const counterRef = useRef(0);
+  const inputRef = useRef(null);
+
+  function handleInputVal() {
+      ref.current.focus()
+      ref.current.style.backgroundColor="tomato"
+  }
+
+   function handleColor() {
+      ref.current.focus()
+      ref.current.style.backgroundColor="white"
+  }
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <h2> Focusing on the input values and change color. </h2>
+      <input type="text" ref={ref} placeholder='Enter name...' />
+      <br /><br />
+      <button onClick={handleInputVal}>Submit</button>
+      <br /><br />
+      <button onClick={handleColor}>Reset Colot</button>
+    <br /><br /><br />
+    <h2>Counter using useRef</h2>
+      <br />
+      <button onClick={() => {
+        counterRef.current+=1
+        console.log(counterRef)
+      }}>Increment</button>
+      <br />
+      <h3>{counterRef.current}</h3> 
+      {/* We are printing ref value on UI but we will only get the initial value, ref will NOT re-render the component that's why if we 
+      do console then we can see the value in console but not on the UI*/}
+      <br /><br />
+       <h2>Handle user input using useRef</h2>
+       <input type='text' ref={inputRef} placeholder='Enter something...' />
+       <br /><br />
+       <button onClick={() => {
+        alert("button was clicked " + inputRef.current.value)
+       }}>Check for the ref.</button>
     </>
   )
 }
