@@ -4,30 +4,57 @@ import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [userDetails, setUserDetails] = useState({
+    username:"john",
+    firstName:"John",
+    lastName:"Doe",
+    age:20,
+    country:"USA"
+  })
 
+  const [colors, setColors] = useState([
+    "Black",
+    "White",
+    "Red",
+    "Green",
+    "Blue",
+    "Orange"
+  ])
+
+  const [nestedObject, setNestedObject] = useState({
+    username:"john",
+    firstName:"John",
+    lastName:"Doe",
+    age:20,
+    address: {
+      city:"Cali",
+      state:"Nev",
+      country:"USA"
+    }
+  })
+
+  // update the object using the rest operator. 
+  
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+        <h2>User Details: {userDetails.username}, {userDetails.firstName} {userDetails.lastName} {userDetails.age} {userDetails.country}</h2>
+        <br /><br />
+        <button onClick={() => {
+          setUserDetails({...userDetails, age: userDetails.age+5})
+        }}>Update Object </button>
+        <br /><br /><br /><br />
+        <h2>Color Details: {colors.join(",")}</h2>
+        <br /><br />
+        <button onClick={() => {
+          setColors([...colors, "SkyBlue", "Ocean"])
+        }}>Update Array </button>
+        <br /><br /> <br /><br />
+        <h2>Nested User Details: {nestedObject.username}, {nestedObject.firstName} {nestedObject.lastName} {nestedObject.age} {nestedObject.address.city} {nestedObject.address.state} {nestedObject.address.country}
+        </h2>
+        <br /><br />
+        <button onClick={() => {
+          setNestedObject({...nestedObject, age: nestedObject.age+5, address :{...nestedObject.address, city: "North Carolina", state: "Carolina", country: "US"}})
+        }}>Update Nested Object </button>
     </>
   )
 }
