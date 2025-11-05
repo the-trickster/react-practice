@@ -40,3 +40,9 @@
 .read-the-docs {
   color: #888;
 }
+
+
+.active {
+  font-weight: 1000;
+  color: rgb(57, 85, 241);
+}
